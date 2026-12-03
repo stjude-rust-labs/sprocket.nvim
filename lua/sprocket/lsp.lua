@@ -16,15 +16,18 @@ local function get_cmd()
 
   local args = { path, "analyzer", "--stdio" }
 
-  if config.server.lint then
+  if config.server.lint.enabled then
     table.insert(args, "--lint")
   end
 
   local level = config.server.log_level
-  if level == "verbose" then
+  if level == "trace" then
     table.insert(args, "-vvv")
-  elseif level == "info" then
+  elseif level == "debug" then
     table.insert(args, "-vv")
+  elseif level == "info" then
+    table.insert(args, "-v")
+  elseif level == "warn" then
   else
     table.insert(args, "-q")
   end
@@ -67,6 +70,21 @@ local function get_capabilities()
   end
 
   return capabilities
+end
+
+local function get_settings()
+  local config = require("sprocket.config").get()
+
+  return {
+    sprocket = {
+      server = {
+        lint = {
+          enabled = config.server.lint.enabled,
+        },
+        logLevel = config.server.log_level,
+      },
+    },
+  }
 end
 
 function M.setup()
@@ -118,6 +136,7 @@ function M.setup()
         end
 
         vim.lsp.config.sprocket = {
+          settings = get_settings(),
           cmd = cmd,
           filetypes = { "wdl" },
           root_markers = { ".git", "sprocket.toml" },
@@ -168,6 +187,17 @@ function M.setup()
       end
     end)
   end)
+end
+
+function M.notify_config_changed()
+  local settings = get_settings()
+
+  for _, client in ipairs(vim.lsp.get_clients({ name = "sprocket" })) do
+    client.config.settings = settings
+    client.notify("workspace/didChangeConfiguration", {
+      settings = settings,
+    })
+  end
 end
 
 function M.stop()

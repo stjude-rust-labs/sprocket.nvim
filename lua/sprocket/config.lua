@@ -7,8 +7,10 @@ local defaults = {
     check_updates = false,
   },
   server = {
-    lint = false,
-    log_level = "quiet",
+    lint = {
+      enabled = false,
+    },
+    log_level = "error",
   },
   format_on_save = false,
   status = {

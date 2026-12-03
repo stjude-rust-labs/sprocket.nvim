@@ -59,7 +59,7 @@ function M.show_info()
     "Version: " .. (version or "unknown"),
     "",
     "Configuration:",
-    "  Lint:           " .. tostring(config.server.lint),
+    "  Lint:           " .. tostring(config.server.lint.enabled),
     "  Format on save: " .. tostring(config.format_on_save),
     "  Auto install:   " .. tostring(config.binary.auto_install),
   }

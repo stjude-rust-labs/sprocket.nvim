@@ -106,8 +106,10 @@ require("sprocket").setup({
     check_updates = false, -- Check for updates on startup
   },
   server = {
-    lint = false,        -- Enable additional linting via `--lint` flag
-    log_level = "quiet", -- "quiet" | "info" | "verbose"
+    lint = {
+      enabled = false,     -- Enable additional linting via `--lint` flag
+    },
+    log_level = "error",   -- "error" | "warn" | "info" | "debug" | "trace"
   },
   format_on_save = false,  -- Auto-format WDL files before saving
   status = {
