@@ -6,17 +6,17 @@ endif
 syn keyword wdlVersion version
 
 " Keywords - declarations
-syn keyword wdlKeyword task workflow struct enum import nextgroup=wdlIdentifier skipwhite
+syn keyword wdlKeyword task workflow struct enum import object nextgroup=wdlIdentifier skipwhite
 
 " Keywords - blocks
 syn keyword wdlBlock input output command runtime meta parameter_meta
-syn keyword wdlBlock requirements hints
+syn keyword wdlBlock requirements hints validation
 
 " Keywords - control flow
-syn keyword wdlKeyword call scatter if then else
+syn keyword wdlKeyword call after scatter if then else
 
 " Keywords - modifiers
-syn keyword wdlKeyword as alias in
+syn keyword wdlKeyword as alias from in env
 
 " Types
 syn keyword wdlType String Int Float Boolean File Directory
