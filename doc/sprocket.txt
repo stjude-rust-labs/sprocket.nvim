@@ -68,8 +68,10 @@ Call `require("sprocket").setup(opts)` with a table of options:
         check_updates = false, -- Check for updates on startup
       },
       server = {
-        lint = false,        -- Enable `--lint` flag
-        log_level = "quiet", -- "quiet" | "info" | "verbose"
+        lint = {
+            enabled = false  -- Enable `--lint` flag
+        },
+        log_level = "error", -- "error" | "warn" | "info" | "debug" | "trace"
       },
       format_on_save = false,  -- Auto-format WDL files on save
       status = {
@@ -103,12 +105,12 @@ binary.check_updates ~
     If `true`, check for newer versions on startup and notify if available.
 
                                                           *sprocket.server.lint*
-server.lint ~
+server.lint.enabled ~
     If `true`, enable additional linting rules via the `--lint` flag.
 
                                                      *sprocket.server.log_level*
 server.log_level ~
-    Server logging verbosity: `"quiet"`, `"info"`, or `"verbose"`.
+    Server logging verbosity: `"error"`, `"warn"`, `"info"`, `"debug"`, or `"trace"`.
 
                                                         *sprocket.format_on_save*
 format_on_save ~

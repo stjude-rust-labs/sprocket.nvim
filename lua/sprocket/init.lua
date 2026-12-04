@@ -3,13 +3,18 @@ local M = {}
 M._initialized = false
 
 function M.setup(opts)
-  if M._initialized then
+  local config = require("sprocket.config")
+
+  config.setup(opts)
+
+  local active_clients = vim.lsp.get_clients({ name = "sprocket" })
+
+  if #active_clients > 0 then
+    require("sprocket.lsp").notify_config_changed()
     return
   end
-  M._initialized = true
 
-  local config = require("sprocket.config")
-  config.setup(opts)
+  M._initialized = true
 
   require("sprocket.lsp").setup()
   require("sprocket.commands").setup()
