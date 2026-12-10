@@ -33,7 +33,7 @@ syn keyword wdlConstant left right
 " Identifiers (for task/workflow/struct names)
 syn match wdlIdentifier /\<[A-Za-z][A-Za-z0-9_]*\>/ contained
 
-" Numbers (a leading `-` is a unary operator, not part of the literal)
+" Numbers
 " Decimal integers; this also matches legacy octal such as `0755`
 syn match wdlNumber /\<\d\+\>/
 " Hex, octal, and binary integers
