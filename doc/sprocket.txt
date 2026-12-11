@@ -24,7 +24,7 @@ sprocket.nvim provides WDL (Workflow Description Language) support for
 Neovim via the Sprocket LSP server. It includes:
 
 - LSP integration (completion, diagnostics, hover, go-to-definition, etc.)
-- Syntax highlighting for WDL 1.0-1.3
+- Syntax highlighting for WDL 1.0-1.4
 - Document formatting
 - Commands for common sprocket operations
 - Automatic binary management

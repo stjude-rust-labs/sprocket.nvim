@@ -26,7 +26,7 @@
 ## 🎨 Features
 
 - **LSP Integration.** Completions, diagnostics, hover documentation, go-to-definition, and references powered by Sprocket
-- **Syntax Highlighting.** Full support for WDL 1.0 through 1.3 via Vim regex patterns
+- **Syntax Highlighting.** Full support for WDL 1.0 through 1.4 via Vim regex patterns
 - **Document Formatting.** Format WDL files on save or on demand via LSP or CLI
 - **Commands.** Validate, lint, and format files directly from Neovim
 - **Statusline Component.** Display LSP status in your statusline (lualine, etc.)

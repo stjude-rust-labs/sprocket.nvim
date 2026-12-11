@@ -6,7 +6,11 @@ endif
 syn keyword wdlVersion version
 
 " Keywords - declarations
-syn keyword wdlKeyword task workflow struct enum import object nextgroup=wdlIdentifier skipwhite
+syn keyword wdlKeyword task workflow struct enum object nextgroup=wdlIdentifier skipwhite
+
+" Keywords - imports (no `nextgroup`: a source may be a symbolic module path
+" such as `openwdl/csvkit`, which is not a declaration name)
+syn keyword wdlKeyword import
 
 " Keywords - blocks
 syn keyword wdlBlock input output command runtime meta parameter_meta
@@ -30,10 +34,16 @@ syn keyword wdlConstant left right
 syn match wdlIdentifier /\<[A-Za-z][A-Za-z0-9_]*\>/ contained
 
 " Numbers
+" Decimal integers; this also matches legacy octal such as `0755`
 syn match wdlNumber /\<\d\+\>/
-syn match wdlNumber /\<\d\+\.\d*\%([eE][+-]\?\d\+\)\?\>/
-syn match wdlNumber /\<0x[0-9a-fA-F]\+\>/
-syn match wdlNumber /\<0[0-7]\+\>/
+" Hex, octal, and binary integers
+syn match wdlNumber /\<0[xX][0-9a-fA-F]\+\>/
+syn match wdlNumber /\<0[oO][0-7]\+\>/
+syn match wdlNumber /\<0[bB][01]\+\>/
+" Floats: `1e3`, `1.`, `1.0`, `1.25e-3`, `.5`, `.5e2`
+syn match wdlNumber /\<\d\+[eE][+-]\?\d\+\>/
+syn match wdlNumber /\<\d\+\.\d*\%([eE][+-]\?\d\+\)\?[[:alnum:]_.]\@!/
+syn match wdlNumber /[[:alnum:]_.]\@1<!\.\d\+\%([eE][+-]\?\d\+\)\?\>/
 
 " Strings
 syn region wdlString start=/"/ skip=/\\"/ end=/"/ contains=wdlEscape,wdlPlaceholder
